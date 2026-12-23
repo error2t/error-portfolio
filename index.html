@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090908">
+<script>
+(() => {
+  const entry=performance.getEntriesByType('navigation')[0];
+  if(!entry||entry.type!=='reload')return;
+  history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  const goToStart=()=>window.scrollTo({top:0,left:0,behavior:'instant'});
+  document.documentElement.style.scrollBehavior='auto';
+  goToStart();
+  document.addEventListener('DOMContentLoaded',goToStart,{once:true});
+  window.addEventListener('pageshow',()=>{
+    goToStart();
+    requestAnimationFrame(()=>{
+      goToStart();
+      requestAnimationFrame(()=>{
+        goToStart();
+        document.documentElement.style.removeProperty('scroll-behavior');
+      });
+    });
+  },{once:true});
+})();
+</script>
+<title>Error — Creative Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="wordmark" href="#top">Error<span>.</span></a>
+  <nav class="top-nav" aria-label="Main navigation">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#video-editing">Editing</a>
+    <a href="#approach">Approach</a>
+  </nav>
+  <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-meta"><span>VIDEO EDITOR. DISCORD DEVELOPER. MANAGER.</span><span>AVAILABLE FOR FREELANCE · COLLABORATIONS</span></div>
+  <div class="hero-art">
+    <div class="portrait-layer"><img src="assets/ayush-orange-portrait.png" alt="Illustrated portrait in a white football jersey"><canvas id="portraitDots" aria-hidden="true"></canvas></div>
+  </div>
+  <button class="hero-star" id="movingFlower" type="button" aria-label="Move the flower"><img src="assets/orange-flower.png" alt=""></button>
+  <div class="side-note"><span>01 / PRESENCE</span><b>+</b><small>EDITING<br>DEVELOPMENT<br>COMMUNITY</small></div>
+  <div class="hero-content">
+    <h1><span class="hero-name" data-text="Error">Error</span><span class="hero-period">.</span></h1>
+    <p>I edit videos, build Discord experiences,<br>and bring communities together.</p>
+    <div class="hero-links"><a class="pill" href="#services">Explore my services <span>↓</span></a><a class="text-link" href="#contact">Start a conversation <span>↗</span></a></div>
+  </div>
+  <div class="hero-bottom"><a href="#about">SCROLL TO DISCOVER <b>↓</b></a><span>CREATIVE WORK · REAL COMMUNITIES</span></div>
+</section>
+<section class="metrics frame" aria-label="Experience highlights">
+  <div><strong>35<span>+</span></strong><p>Discord servers managed</p></div>
+  <div><strong>1<span>+</span></strong><p>Year with After Effects</p></div>
+  <div><strong>7</strong><p>Months with Premiere Pro</p></div>
+</section>
+<section class="editorial frame" id="about">
+  <div class="section-label"><span><i></i> 01 / THE PERSON BEHIND THE WORK</span><span>A CONNECTED PERSPECTIVE</span></div>
+  <div class="about-grid">
+    <div class="discipline">
+      <div class="micro discipline-title">THREE DISCIPLINES. ONE PERSPECTIVE.</div>
+      <div class="scene-window mesh-scene" role="img" aria-label="Interactive particle mesh">
+        <img class="mesh-fallback" src="assets/particle-form.jpg" alt="" loading="lazy">
+        <canvas id="aboutMesh" aria-hidden="true"></canvas>
+        <span class="scene-caption">STRUCTURE</span>
+        
+      </div>
+      <div class="tabs" role="group" aria-label="Explore disciplines">
+        <button data-discipline="0" aria-pressed="true">Editing ↗</button>
+        <button data-discipline="1" aria-pressed="false">Servers ↗</button>
+        <button data-discipline="2" aria-pressed="false">Bots ↗</button>
+      </div>
+      <div class="discipline-copy" aria-live="polite"><h3 id="disciplineTitle">Make every frame count.</h3><p id="disciplineText">Creative edits, smooth transitions, and visual effects that keep content engaging.</p></div>
+    </div>
+    <div class="about-copy"><h2>Creative work is<br>the starting point.<br><em>People matter.</em></h2>
+      <p>Hey, I'm Error. I'm a video editor, Discord developer, and server manager. I create engaging content and shape Discord spaces around the people who use them.</p>
+      <p>I've managed 35+ Discord servers, worked with different bots, and built experience in After Effects and Premiere Pro.</p>
+    </div>
+  </div>
+</section>
+<section class="editorial frame" id="services">
+  <div class="section-label"><span><i></i> 02 / SERVICES</span><span>EDITING · DEVELOPMENT · COMMUNITY</span></div>
+  <div class="section-intro"><h2>What I do.<br><em>How I help.</em></h2><p>From the first cut to the final role setup, I focus on the details that make a digital space feel complete.</p></div>
+  <div class="services-layout">
+  <div class="service-list">
+    <details id="video-editing" open><summary><span class="number">01</span><span>Video editing</span><b></b></summary><div><p>Professional video editing with creative effects, smooth transitions, and visual enhancements.</p><small>ADOBE AFTER EFFECTS · ADOBE PREMIERE PRO</small></div></details>
+    <details><summary><span class="number">02</span><span>Discord server management</span><b></b></summary><div><p>Server setup, channel and role organization, moderation, and ongoing community management.</p><small>SERVER SETUP · MODERATION · COMMUNITY</small></div></details>
+    <details><summary><span class="number">03</span><span>Discord bot setup</span><b></b></summary><div><p>Bot configuration, customization, management, and automation for organized server experiences.</p><small>BOT CONFIGURATION · AUTOMATION</small></div></details>
+  </div>
+  </div>
+</section>
+<section class="editorial frame" id="approach">
+  <div class="section-label"><span><i></i> 03 / MY APPROACH</span><span>QUALITY IN THE DETAILS</span></div>
+  <div class="section-intro"><h2>Thoughtful edits.<br><em>Better communities.</em></h2><div class="approach-copy"><p>I bring creative energy and practical experience to each task. My focus is quality, clear organization, and client satisfaction.</p><ul><li>Hands-on experience with 35+ servers</li><li>Knowledge of multiple Discord bots</li><li>Creative editing and visual effects</li><li>Professional handling of multiple tasks</li></ul></div></div>
+</section>
+<section class="contact frame" id="contact">
+  <div class="section-label"><span><i></i> 04 / THE NEXT CONVERSATION</span><span>OPEN FOR COLLABORATIONS</span></div>
+  <div class="micro contact-kicker">AVAILABLE FOR FREELANCE PROJECTS</div>
+  <h2>Let's make something<br><em>great together.</em></h2>
+  <p>Video editing, Discord setups, and community management.</p>
+  <p class="contact-email">To contact me, email <a href="mailto:error2tworks@gmail.com">error2tworks@gmail.com <span aria-hidden="true">↗</span></a></p>
+  <div class="contact-signature">Error<span>.</span></div>
+  <div class="coming-note">
+    <div class="micro">PORTFOLIO UPDATE</div>
+    <h3 class="coming-title" data-text="Coming soon.">Coming soon.</h3>
+    <p>Video previews are temporarily unavailable due to a few issues. They’ll be here soon. <strong>Stay tuned — more exciting stuff is on the way!</strong></p>
+  </div>
+</section>
+</main>
+<footer class="frame"><small>© <span id="year"></span> Error. All rights reserved.</small><a href="#top">BACK TO TOP ↑</a></footer>
+<button class="motion" id="motion" aria-pressed="true"><span>Ⅱ</span> MOTION ON</button>
+<script src="script.js"></script>
+<script src="portrait-dots-data.js"></script>
+<script src="portrait-dots.js"></script>
+<script src="about-mesh.js"></script>
+</body>
+</html>
